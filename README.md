@@ -12,6 +12,6 @@ O cronômetro começa ao sair da abertura. Pressione T para incluir a abertura o
 
 Para usar sem internet, baixe o repositório, extraia a pasta completa e abra index.html no navegador. As três versões compartilham midia/. Para apontar para um slide, acrescente ?passo=3 ao endereço da versão escolhida.
 
-As estações e o catálogo mostram capturas datadas. As cenas de coleta e de painéis usam dados de demonstração. Algumas gravações mostram a interface de novembro de 2026.
+As estações e o catálogo mostram capturas datadas. Na versão de 15 minutos, a ficha de travessia aparece no EBGeo Web e no EBGeo Terreno com os serviços do celular simulados. A coleta e o painel usam dados de demonstração. O percurso reproduz duas trilhas fictícias em terra firme. Algumas gravações mostram a interface de novembro de 2026.
 
-As cenas do Chuí mostram Pléiades do acervo da DSG e dados Copernicus Sentinel-2C de 17 de dezembro de 2026. A cobertura de nuvens vem do GOES-East via NASA GIBS. A leitura do Guaíba é do SACE/SGB no Cais Mauá C6 em 19 de dezembro de 2026. O painel e a simulação de cheia no Jacuí usam um cenário de exercício.
+As cenas do Chuí mostram Pléiades do acervo da DSG e dados Copernicus Sentinel-2C de 17 de dezembro de 2026. A camada de nuvens altas usa o infravermelho do GOES-East via NASA GIBS. A leitura do Guaíba é do SACE/SGB no Cais Mauá C6 em 19 de dezembro de 2026. O painel e a simulação de cheia no Jacuí usam um cenário de exercício.
