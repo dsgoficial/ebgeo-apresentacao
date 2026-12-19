@@ -1,17 +1,30 @@
-// Gerado pelo site_10min.py: a apresentação abre sem rede depois da primeira visita completa.
-const PAGINA = 'ebgeo-apresentacao-pagina';
-// a primeira visita chega antes do sw.js existir: a página entra no cache na instalação
-self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(PAGINA).then((x) => x.add('./'))); });
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', (e) => {
-    const r = e.request;
-    if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-    if (r.mode === 'navigate') {
-        e.respondWith(fetch(r).then((res) => { const c = res.clone(); caches.open(PAGINA).then((x) => x.put('./', c)); return res; })
-            .catch(() => caches.open(PAGINA).then((x) => x.match('./'))));
-        return;
-    }
-    // pedido com Range (o vídeo pela rede) vai à rede; sem rede, a cópia inteira do cache
-    if (r.headers.has('range')) { e.respondWith(fetch(r).catch(() => caches.match(r.url))); return; }
-    e.respondWith(caches.match(r.url).then((m) => m || fetch(r)));
+const shell='ebgeo-menu-74167d757cac';
+const local=u=>new URL(u,self.registration.scope).href;
+const paginas=['./','index.html','5-min.html','10-min.html','15-min.html','midia/marca-dsg.svg','midia/marca-ebgeo.png','midia/curvas-jacui.svg'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(shell);
+ await cache.addAll(paginas.map(p=>new Request(local(p),{cache:'reload'})));
+ await self.skipWaiting()
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await caches.delete('ebgeo-apresentacao-pagina');
+ for(const k of await caches.keys())if(k.startsWith('ebgeo-menu-')&&k!==shell)await caches.delete(k);
+ await self.clients.claim()
+})()));
+self.addEventListener('fetch',e=>{
+ const r=e.request;
+ if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;
+ if(r.mode==='navigate'){
+  const url=new URL(r.url);url.search='';url.hash='';
+  e.respondWith((async()=>{
+   const cache=await caches.open(shell);
+   try{
+    const res=await fetch(r);
+    if(res.ok)await cache.put(url.href,res.clone()).catch(()=>{});
+    return res
+   }catch{return (await cache.match(url.href))||Response.error()}
+  })());return
+ }
+ if(r.headers.has('range'))e.respondWith(fetch(r).catch(()=>caches.match(r.url)));
+ else e.respondWith(caches.match(r).then(hit=>hit||fetch(r)))
 });

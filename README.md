@@ -1,15 +1,13 @@
-# EBGeo: do terreno à decisão
+﻿# EBGeo · Do terreno à decisão
 
-Apresentação do EBGeo, a base de geoinformação do Cenário Operacional Comum, para uma fala de cerca de 10 minutos.
+[Escolher a duração](https://dsgoficial.github.io/ebgeo-apresentacao/)
 
-Abra em https://dsgoficial.github.io/ebgeo-apresentacao/
+- [5 minutos](https://dsgoficial.github.io/ebgeo-apresentacao/5-min.html) para uma visão geral.
+- [10 minutos](https://dsgoficial.github.io/ebgeo-apresentacao/10-min.html) para a demonstração das principais ferramentas.
+- [15 minutos](https://dsgoficial.github.io/ebgeo-apresentacao/15-min.html) para acompanhar também as fontes externas, os formulários, os painéis e a navegação no Horizonte.
 
-- Seta para a direita, espaço ou clique: avança um passo.
-- Seta para a esquerda: volta. Home: recomeça. F: tela cheia.
-- Um número e Enter: salta para o passo.
-- N: mostra a fala do passo, o tempo previsto e um relógio, para o ensaio.
+Clique ou use as setas para navegar. Home recomeça. F alterna a tela cheia. Digite o número do slide e pressione Enter para saltar. Use M ou o link Durações no rodapé para voltar ao início.
 
-A página funciona sem rede depois de baixada: basta abrir o `index.html` com a pasta `midia/` ao lado.
-Todas as telas são imagem real do EBGeo, gravadas num exemplo só: a transposição do Rio Jacuí, a jusante da UHE Dona Francisca.
+Para usar sem internet, baixe o repositório, extraia a pasta completa e abra index.html no navegador. As três versões compartilham midia/. Para apontar para um slide, acrescente ?passo=3 ao endereço da versão escolhida.
 
-A fonte da página (roteiro, roteiros de captura e geradores) fica em `marketing/apresentacao/` do repositório do EBGeo; esta pasta é só o que se publica.
+As estações e o catálogo mostram capturas datadas. As cenas de coleta e de painéis usam dados de demonstração. Algumas gravações mostram a interface de novembro de 2026.
