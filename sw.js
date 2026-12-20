@@ -1,4 +1,4 @@
-const shell='ebgeo-menu-75284390f6d6';
+const shell='ebgeo-menu-d6f999538c3c';
 const local=u=>new URL(u,self.registration.scope).href;
 const paginas=['./','index.html','5-min.html','10-min.html','15-min.html','midia/marca-dsg.svg','midia/marca-ebgeo.png','midia/curvas-jacui.svg'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
