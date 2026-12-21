@@ -418,6 +418,7 @@ function ir(n, cheio = false) {
     trocar(vcab, p.cab); trocar(vlado, p.lado);
     if (p.clipes.length) {
         slide.classList.remove('vivo');
+        slide.querySelectorAll('video').forEach(v => v.pause());
         // a janela que estava escondida já aparece no tamanho certo, sem crescer diante de quem assiste
         const noLugar = () => { janela.classList.remove('mini'); janela.style.left = janela.style.top = janela.style.width = janela.style.height = ''; janela.classList.toggle('cheia', p.cheia); };
         if (!janela.classList.contains('vista')) { janela.style.transition = 'none'; noLugar(); void janela.offsetWidth; janela.style.transition = ''; }
